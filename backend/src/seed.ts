@@ -1,7 +1,8 @@
 import "dotenv/config";
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
-import { Product, User } from "./models/index.js";
+import { Product } from "./models/Product.js";
+import { User } from "./models/User.js";
 
 const MONGODB_URI =
   process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/catalogue";

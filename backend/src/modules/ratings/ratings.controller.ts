@@ -1,5 +1,6 @@
 import type { Response } from "express";
-import { Rating, Product } from "../../models/index.js";
+import { Product } from "../../models/Product.js";
+import { Rating } from "../../models/Rating.js";
 import type { AuthRequest } from "../../middleware/auth.js";
 export async function getMyTopRated(req: AuthRequest, res: Response) {
   const rows = await Rating.find({ user: req.userId })
@@ -11,9 +12,6 @@ export async function getMyTopRated(req: AuthRequest, res: Response) {
       .filter((x) => x.product)
       .map((x) => ({ product: x.product, rating: x.rating })),
   );
-}
-export async function getMyRatings(req: AuthRequest, res: Response) {
-  res.json(await Rating.find({ user: req.userId }).lean());
 }
 export async function saveRating(req: AuthRequest, res: Response) {
   const rating = Number(req.body.rating);

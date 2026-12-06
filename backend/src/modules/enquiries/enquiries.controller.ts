@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 import nodemailer from "nodemailer";
 import mongoose from "mongoose";
 import { env } from "../../config/env.js";
-import { Product } from "../../models/index.js";
+import { Product } from "../../models/Product.js";
 
 const salesInbox = "queendev1998@gmail.com";
 //https://ethereal.email/messages

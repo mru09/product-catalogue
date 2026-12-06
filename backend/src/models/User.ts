@@ -2,9 +2,9 @@ import { model, Schema } from "mongoose";
 
 const userSchema = new Schema(
   {
-    name: { type: String },
-    email: { type: String, unique: true, lowercase: true },
-    passwordHash: { type: String }
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true, lowercase: true },
+    passwordHash: { type: String, required: true }
   },
   { timestamps: true }
 );

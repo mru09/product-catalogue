@@ -41,7 +41,7 @@ Run `npm run seed` to upsert `mrunal@example.com` and `alex@example.com`, both w
 ## Routes
 
 - `POST /api/auth/login` — demo login; returns a seven-day Bearer token.
-- `GET /api/products`, `/api/products/categories`, `/api/products/:id` — public catalogue.
+- `GET /api/products`, `/api/products/categories`, `/api/products/top-rated`, `/api/products/:id` — public catalogue. Top-rated products are filtered by optional category/search query parameters and include all products rated above 3.
 - `GET /api/me`, `/api/me/top-rated`, `PUT /api/me/products/:id` — authenticated ratings.
 - `POST /api/enquiries` — public enquiry email; requires SMTP configuration.
 

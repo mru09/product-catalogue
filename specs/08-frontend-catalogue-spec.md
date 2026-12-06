@@ -42,6 +42,14 @@ Search and category changes trigger the product request. The request should reru
 - Selecting All
 - Submitting search
 
+## Top-rated products
+
+- When a category is selected, fetch `/products/top-rated` with the same category and submitted search filters as the product listing.
+- Render the backend-ranked products in a `Top rated in <category>` section with ratings shown.
+- Do not calculate the top-rated ranking from the currently loaded product list.
+- Do not show the top-rated section on the `All` tab.
+- Do not repeat top-rated products in the remaining category product grid.
+
 ## Heading
 
 - Search submitted: `Results for “<query>”`

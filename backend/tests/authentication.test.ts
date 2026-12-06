@@ -1,11 +1,11 @@
 import type { NextFunction, Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { User } from "../src/models/index.js";
+import { User } from "../src/models/User.js";
 import { login } from "../src/modules/auth/auth.controller.js";
 import { requireAuth } from "../src/middleware/auth.js";
 
-jest.mock("../src/models/index.js", () => ({
+jest.mock("../src/models/User.js", () => ({
   User: {
     findOne: jest.fn(),
   },

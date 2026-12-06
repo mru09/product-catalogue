@@ -5,6 +5,7 @@ import type { Product } from "../types";
 import "./CataloguePage.css";
 export default function CataloguePage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [topRatedProducts, setTopRatedProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [category, setCategory] = useState("");
   const [query, setQuery] = useState("");
@@ -16,23 +17,33 @@ export default function CataloguePage() {
       .catch((e) => setError(e.message));
   }, []);
   useEffect(() => {
+    let active = true;
+    setTopRatedProducts([]);
     const params = new URLSearchParams();
     if (category) params.set("category", category);
     if (submitted) params.set("q", submitted);
     api<Product[]>(`/products?${params}`)
-      .then(setProducts)
-      .catch((e) => setError(e.message));
+      .then((result) => {
+        if (active) setProducts(result);
+      })
+      .catch((e) => {
+        if (active) setError(e.message);
+      });
+
+    if (category) {
+      api<Product[]>(`/products/top-rated?${params}`)
+        .then((result) => {
+          if (active) setTopRatedProducts(result);
+        })
+        .catch((e) => {
+          if (active) setError(e.message);
+        });
+    }
+
+    return () => {
+      active = false;
+    };
   }, [category, submitted]);
-  const topRatedProducts = category
-    ? products
-        .filter((product) => (product.averageRating ?? 0) > 3)
-        .sort(
-          (left, right) =>
-            (right.averageRating ?? 0) - (left.averageRating ?? 0) ||
-            left.title.localeCompare(right.title),
-        )
-        .slice(0, 5)
-    : [];
   const topRatedIds = new Set(topRatedProducts.map((product) => product._id));
   const additionalProducts = category
     ? products.filter((product) => !topRatedIds.has(product._id))

@@ -1,17 +1,20 @@
 import type { Response } from "express";
-import { Product, Rating } from "../src/models/index.js";
+import { Product } from "../src/models/Product.js";
+import { Rating } from "../src/models/Rating.js";
 import type { AuthRequest } from "../src/middleware/auth.js";
 import {
-  getMyRatings,
   getMyTopRated,
   saveRating,
 } from "../src/modules/ratings/ratings.controller.js";
 
-jest.mock("../src/models/index.js", () => ({
+jest.mock("../src/models/Product.js", () => ({
   Product: {
     findById: jest.fn(),
     updateOne: jest.fn(),
   },
+}));
+
+jest.mock("../src/models/Rating.js", () => ({
   Rating: {
     find: jest.fn(),
     aggregate: jest.fn(),
@@ -77,18 +80,6 @@ it("returns the current user's rated products sorted by rating and update time",
   expect(query.populate).toHaveBeenCalledWith("product");
   expect(query.sort).toHaveBeenCalledWith({ rating: -1, updatedAt: -1 });
   expect(response.json).toHaveBeenCalledWith([{ product, rating: 5 }]);
-});
-
-it("returns all ratings for the current user", async () => {
-  const ratings = [{ product: "product-1", rating: 4 }];
-  const lean = jest.fn().mockResolvedValue(ratings);
-  ratingFind.mockReturnValue({ lean } as never);
-  const response = createResponse();
-
-  await getMyRatings(createRequest(), response);
-
-  expect(ratingFind).toHaveBeenCalledWith({ user: "user-1" });
-  expect(response.json).toHaveBeenCalledWith(ratings);
 });
 
 it.each([undefined, 0, 5.5, 6, "not-a-number"])(

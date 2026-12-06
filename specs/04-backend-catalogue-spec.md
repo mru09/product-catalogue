@@ -24,6 +24,20 @@ Examples:
 
 Category and search parameters must compose as one MongoDB filter.
 
+## List top-rated products
+
+- Route: `GET /api/products/top-rated`
+- Accept the same optional `category` and `q` query parameters as the product list.
+- Return products with `averageRating` greater than 3.
+- Sort by `averageRating` descending, then title ascending.
+- Return all matching documents as lean product data.
+- This endpoint lets the frontend display the top-rated products for a category without deriving the ranking from a partial catalogue page.
+
+Examples:
+
+- `/api/products/top-rated?category=Jewellery`
+- `/api/products/top-rated?category=Home&q=lamp`
+
 ## List categories
 
 - Route: `GET /api/products/categories`

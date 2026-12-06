@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import nodemailer from "nodemailer";
 import { env } from "../src/config/env.js";
-import { Product } from "../src/models/index.js";
+import { Product } from "../src/models/Product.js";
 import { submitEnquiry } from "../src/modules/enquiries/enquiries.controller.js";
 
 jest.mock("../src/config/env.js", () => ({
@@ -15,12 +15,10 @@ jest.mock("../src/config/env.js", () => ({
   },
 }));
 
-jest.mock("../src/models/index.js", () => ({
+jest.mock("../src/models/Product.js", () => ({
   Product: {
     findById: jest.fn(),
   },
-  Rating: {},
-  User: {},
 }));
 
 jest.mock("nodemailer", () => ({

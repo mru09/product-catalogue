@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import type { Request, Response } from "express";
-import { User } from "../../models/index.js";
+import { User } from "../../models/User.js";
 import { env } from "../../config/env.js";
 export async function login(req: Request, res: Response) {
   const email = String(req.body.email || "")

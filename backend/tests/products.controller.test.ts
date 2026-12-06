@@ -1,14 +1,15 @@
 import type { NextFunction, Request, Response } from "express";
 import { asyncHandler } from "../src/utils/asyncHandler.js";
 import { errorHandler } from "../src/middleware/errorHandler.js";
-import { Product } from "../src/models/index.js";
+import { Product } from "../src/models/Product.js";
 import {
   getProduct,
   listCategories,
   listProducts,
+  listTopRatedProducts,
 } from "../src/modules/products/products.controller.js";
 
-jest.mock("../src/models/index.js", () => ({
+jest.mock("../src/models/Product.js", () => ({
   Product: {
     find: jest.fn(),
     distinct: jest.fn(),
@@ -110,6 +111,30 @@ it("applies category and title search together", async () => {
     category: "Home",
     title: { $regex: "lamp", $options: "i" },
   });
+});
+
+it("returns all products rated above three matching category and search filters", async () => {
+  const products = [
+    { _id: "product-1", title: "Floor Lamp", averageRating: 5 },
+    { _id: "product-2", title: "Lamp", averageRating: 4.5 },
+    { _id: "product-3", title: "Desk Lamp", averageRating: 3.5 },
+  ];
+  const query = mockProductQuery(products);
+  const response = createResponse();
+
+  await listTopRatedProducts(
+    createRequest({ category: "Home", q: "lamp" } as Request["query"]),
+    response,
+  );
+
+  expect(productFind).toHaveBeenCalledWith({
+    category: "Home",
+    title: { $regex: "lamp", $options: "i" },
+    averageRating: { $gt: 3 },
+  });
+  expect(query.sort).toHaveBeenCalledWith({ averageRating: -1, title: 1 });
+  expect(query.limit).not.toHaveBeenCalled();
+  expect(response.json).toHaveBeenCalledWith(products);
 });
 
 it("limits search text to 100 characters", async () => {

@@ -46,6 +46,9 @@ beforeEach(() => {
     if (path === "/products/categories") {
       return Promise.resolve(categories);
     }
+    if (path.startsWith("/products/top-rated?")) {
+      return Promise.resolve([]);
+    }
     if (path === "/products?category=Jewellery") {
       return Promise.resolve([products[0]]);
     }
@@ -92,10 +95,14 @@ it("shows only products rated above three in the top-rated section", async () =>
     { ...products[0], _id: "unrated", title: "Unrated", averageRating: 0 },
     { ...products[0], _id: "rated-high", title: "Rated High", averageRating: 4.8 },
   ];
+  const topRatedProducts = [categoryProducts[3], categoryProducts[0]];
   apiMock.mockImplementation((path: string) => {
     if (path === "/products/categories") return Promise.resolve(categories);
     if (path === "/products?category=Jewellery") {
       return Promise.resolve(categoryProducts);
+    }
+    if (path === "/products/top-rated?category=Jewellery") {
+      return Promise.resolve(topRatedProducts);
     }
     return Promise.resolve(products);
   });
@@ -104,6 +111,7 @@ it("shows only products rated above three in the top-rated section", async () =>
   await user.click(await screen.findByRole("button", { name: "Jewellery" }));
 
   expect(await screen.findByRole("heading", { name: "Top rated in Jewellery" })).toBeInTheDocument();
+  expect(apiMock).toHaveBeenCalledWith("/products/top-rated?category=Jewellery");
   const top = screen.getByRole("link", { name: /Rated High/ });
   const next = screen.getByRole("link", { name: /Rated Low/ });
   const atThreshold = screen.getByRole("link", { name: /Rated Three/ });
@@ -143,6 +151,9 @@ it("combines category and submitted search filters in the request", async () => 
   await user.click(screen.getByRole("button", { name: "Search" }));
 
   expect(apiMock).toHaveBeenCalledWith("/products?category=Home&q=lamp");
+  expect(apiMock).toHaveBeenCalledWith(
+    "/products/top-rated?category=Home&q=lamp",
+  );
   expect(await screen.findByText("Desk Lamp")).toBeInTheDocument();
   expect(screen.queryByText("Silver Ring")).not.toBeInTheDocument();
 });
