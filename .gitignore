@@ -7,3 +7,8 @@ coverage/
 *.log
 .DS_Store
 .github/
+!.github/
+.github/*
+!.github/agents/
+.github/agents/*
+!.github/agents/review-code.agent.md
