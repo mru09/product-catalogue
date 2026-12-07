@@ -37,7 +37,7 @@ export default function HomePage() {
           <div className="sectionhead">
             <div>
               <p className="eyebrow">YOUR PERSONAL PICKS</p>
-              <h2>Top rated by you</h2>
+              <h2>Rated by you</h2>
             </div>
             <Link to="/catalogue">Rate more products →</Link>
           </div>
